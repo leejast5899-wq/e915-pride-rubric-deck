@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《驕傲上路》6 分鐘簡報逐字稿｜酷兒舞廳爆笑版（A4 列印版）</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm 11mm 9mm 11mm;
+  }
+
+  :root {
+    --ink: #111418;
+    --muted: #4b5563;
+    --rule: #cbd5e1;
+    --soft: #f4f6f8;
+    --accent: #0f172a;
+    --cue-bg: #f8fafc;
+    --cue-bd: #64748b;
+    --laugh-bg: #f1f5f9;
+    --laugh-bd: #334155;
+    --fs: 9.0pt;
+    --lh: 1.35;
+  }
+
+  body.large {
+    --fs: 11.0pt;
+    --lh: 1.50;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #e5e7eb;
+    color: var(--ink);
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    font-size: var(--fs);
+    line-height: var(--lh);
+  }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    background: #111827;
+    color: #f9fafb;
+    font-size: 13px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+  }
+  .toolbar .meta { font-weight: 600; }
+  .toolbar .btns { display: flex; gap: 8px; }
+  .toolbar button {
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, .28);
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font: 600 13px/1.2 inherit;
+  }
+  .toolbar button.pri {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #111827;
+  }
+
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 12px auto;
+    padding: 9mm 11mm;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .12);
+  }
+
+  .page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .doc-head {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+  }
+  .doc-head-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .doc-head h1 {
+    margin: 0;
+    font-size: 14.2pt;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .doc-head .badge {
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border: 1.2px solid var(--accent);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .doc-sub {
+    margin: 2px 0 0;
+    font-size: 8.1pt;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tip-strip {
+    margin-top: 4px;
+    padding: 3.5px 8px;
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    font-size: 7.9pt;
+    color: #1f2937;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tip-strip kbd {
+    display: inline-block;
+    padding: 0 3.5px;
+    border: 1px solid #94a3b8;
+    border-radius: 3px;
+    background: #fff;
+    font: 700 7.4pt/1.25 ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .p2-sheet {
+    --fs: 8.3pt;
+    --lh: 1.28;
+    font-size: var(--fs);
+    line-height: var(--lh);
+  }
+  .p2-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.4px solid var(--accent);
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+    font-size: 8pt;
+    color: var(--muted);
+  }
+  .p2-head b { font-size: 9.4pt; color: var(--accent); }
+
+  .act {
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 5px 8.5px;
+    margin-bottom: 5.5px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .act-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 2.5px;
+    margin-bottom: 3px;
+  }
+  .act-title { font-size: 10.1pt; font-weight: 800; color: var(--accent); }
+  .act-title .num {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 7.9pt;
+    font-weight: 700;
+    padding: 1px 5.5px;
+    border-radius: 3px;
+    margin-right: 5px;
+    vertical-align: 1px;
+  }
+  .act-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #1e293b;
+    background: #eef2f6;
+    padding: 1px 5.5px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .cue {
+    margin: 2px 0 3px;
+    padding: 2px 6px;
+    background: var(--cue-bg);
+    border: 1px dashed var(--cue-bd);
+    border-radius: 3px;
+    font-size: 7.7pt;
+    line-height: 1.3;
+    color: #1e293b;
+  }
+  p { margin: 0 0 2.6px; }
+  p:last-child { margin-bottom: 0; }
+  .pause {
+    display: inline-block;
+    margin-left: 3px;
+    padding: 0 4.5px;
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #0f172a;
+    background: var(--laugh-bg);
+    border: 1px solid var(--laugh-bd);
+    border-radius: 999px;
+    vertical-align: 1px;
+    white-space: nowrap;
+  }
+  .quote-block {
+    margin: 2px 0 2.5px;
+    padding: 2px 7px;
+    border-left: 2.5px solid #334155;
+    background: #fafafa;
+  }
+  .act ul, .act ol { margin: 1.5px 0 2px 16px; padding: 0; }
+  .act li { margin-bottom: 1.5px; }
+
+  .summary { margin-top: 5px; break-inside: avoid; page-break-inside: avoid; }
+  .summary h2 {
+    margin: 0 0 3px;
+    font-size: 9.6pt;
+    font-weight: 800;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .summary h2 span { font-size: 7.5pt; font-weight: 500; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 7.8pt; line-height: 1.3; }
+  th, td { border: 1px solid #94a3b8; padding: 2.6px 5px; text-align: left; vertical-align: top; }
+  th { background: var(--accent); color: #fff; font-weight: 700; }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; white-space: nowrap; }
+
+  .footer-note {
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.5pt;
+    color: var(--muted);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .footer-note b { color: var(--ink); }
+
+  @media print {
+    html, body { background: #fff; }
+    .toolbar { display: none !important; }
+    .sheet { width: auto; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="meta">📄 《驕傲上路》E915 第 11 組 6 分鐘逐字稿（A4 雙面剛好 1 張）</div>
+  <div class="btns">
+    <button type="button" onclick="toggleFont(this)">切換大字模式</button>
+    <button type="button" class="pri" onclick="window.print()">列印 / 存成 PDF</button>
+  </div>
+</div>
+
+<!-- ==================== PAGE 1 (00:00 – 02:55) ==================== -->
+<div class="sheet">
+  <header class="doc-head">
+    <div class="doc-head-top">
+      <h1>《驕傲上路》6 分鐘簡報逐字稿（三合一合體版）</h1>
+      <span class="badge">酷兒舞廳爆笑版 · 第 1 / 2 頁</span>
+    </div>
+    <div class="doc-sub">
+      <span>大傳 3B 第 11 組：<b>李丞凱、孔祥暐、徐子薇、潘培哲</b>｜指導：李珉愷老師</span>
+      <span>總長 <b>6:00</b>（Vespa 3D × 15 據點地圖 × 出櫃模擬對話）</span>
+    </div>
+    <div class="tip-strip">
+      <span><b>快捷鍵：</b><kbd>F</kbd> 全螢幕 ・ <kbd>→</kbd>/<kbd>空白鍵</kbd> 下一拍 ・ <kbd>C</kbd> 收合面板 ・ <kbd>N</kbd> 提詞 ・ <kbd>T</kbd> 目錄</span>
+      <span><b>合體 App：</b>leejast5899-wq.github.io/coming-out-app/</span>
+    </div>
+  </header>
+
+  <section class="act">
+    <div class="act-head">
+      <div class="act-title"><span class="num">01</span>為什麼做這套三合一酷兒工具</div>
+      <div class="act-time">00:00–00:40（40s）</div>
+    </div>
+    <div class="cue"><b>操作：</b>封面開始 → 按 <kbd>→</kbd> 進入 Beat 1（左邊偉士牌、右邊 SafePride 安全地圖同時浮出）</div>
+    <p>哈囉<strong>李珉愷老師</strong>、大傳 3B 各位 <strong>bestie</strong>！我們第 11 組，李丞凱、孔祥暐、徐子薇、潘培哲。</p>
+    <p>先接續期中《破冰不破界》實證數據：對主管出櫃率只有 <strong>28.9%</strong>、同儕 <strong>45.8%</strong>；用老師 Notion 5 Whys 追到底，今天先 <strong>spill the tea</strong>，在台灣當酷兒有三件事真的會讓人心態崩掉：</p>
+    <p class="quote-block">第一，走進傳統車行跟滿手黑油的老闆講：「我要全車烤<strong>六色彩虹</strong>，屁股再插彩虹旗！」<strong>Chile...</strong> 沒被板手 <strong>read</strong> 到飛起來，烤壞幾萬塊也直接蒸發。<span class="pause">停 1–2s 等笑</span></p>
+    <p>第二，半夜從光華路走回文化大學，陽明山起霧暗到像拍鬼片，前面還有人吹口哨。</p>
+    <p>第三，終於鼓起勇氣想回家<strong>出櫃</strong>，但一坐上飯桌還沒開口，整場氣氛秒變八點檔，怕講錯一句全家冷戰到過年。</p>
+    <p>所以我們把<strong>「3D 彩虹改車 × 同志友善安全路線地圖 × 出櫃模擬對話」</strong>做成一個免裝網頁 App，打開就能用，<strong>Periodt！</strong></p>
+  </section>
+
+  <section class="act">
+    <div class="act-head">
+      <div class="act-title"><span class="num">02</span>線上挑車與隨車變色系統</div>
+      <div class="act-time">00:40–01:20（40s）</div>
+    </div>
+    <div class="cue"><b>操作：</b>Beat 0 白棚 → 按 <kbd>→</kbd> Beat 1 切西門紅樓夜景 → Beat 2 拖曳旋轉 1 圈（點出換烤漆全站變色）</div>
+    <p>先看左邊這台 <strong>Vespa Pride 3D</strong>。打開不到一秒先給<strong>純白展間</strong>，你要看幾次烤漆原色都沒人唸你，零壓力。</p>
+    <p>點一下切<strong>西門紅樓夜景</strong>！<strong>Honey</strong>，誰說出櫃只能全家圍圓桌講到胃痛？跨上彩虹偉士牌殺進西門 6 號出口直接 <strong>walk the runway</strong>，路人當場 <strong>gagged</strong>，整條街自動喊 <strong>Yas Queen！</strong><span class="pause">停 1–2s 等笑</span></p>
+    <p>裡面有 <strong>5 款經典車型</strong>（946 懸浮單座、PX 側掛備胎都有），配 <strong>6 種免費驕傲塗裝</strong>。最誇張的是合體版做了 <strong>Chameleon 隨車變色</strong>：你車漆換成日落粉橘紫，連地圖按鈕、出櫃聊天室氣泡、護照卡片都即時跟著換色，整站一體成型！</p>
+  </section>
+
+  <section class="act">
+    <div class="act-head">
+      <div class="act-title"><span class="num">03</span>零件拆開試裝與聽聲音</div>
+      <div class="act-time">01:20–02:00（40s）</div>
+    </div>
+    <div class="cue"><b>操作：</b>Beat 1 零件空中爆炸拆解 → Beat 2 切換金色煞車＋蠍子碳纖管</div>
+    <p>整整 <strong>21 個部位</strong>都能換，根本把改車行當更衣間。怕大家平常只騎 YouBike 看不懂，我們直接讓零件在空中炸開！</p>
+    <p>紅色 Brembo <strong>$6,800</strong>、Öhlins 避震 <strong>$18,500</strong>、手工燒鈦管 <strong>$16,800</strong>，飛出來再鎖回去，視覺直接 <strong>ate that up and left no crumbs！</strong></p>
+    <p>切金色卡鉗（<strong>$7,200</strong>）或蠍子碳纖管（<strong>$13,000</strong>），聲浪跟火花顏色跟著換。<strong>Oop</strong> 先講清楚：以上都是<strong>零件參考示意價</strong>，不含車價、工資、驗車，別截圖去跟老闆殺價，我怕他叫你出去罰站。<span class="pause">停 1s 等笑</span></p>
+  </section>
+
+  <section class="act">
+    <div class="act-head">
+      <div class="act-title"><span class="num">04</span>街景試車、存車庫與分享</div>
+      <div class="act-time">02:00–02:40（40s）</div>
+    </div>
+    <div class="cue"><b>操作：</b>Beat 0 <b>點右側「催油門試聽」</b> → Beat 1 直式海報飛出</div>
+    <p>配成這樣不催油門說得過去嗎？聽這個！<strong>Purr！</strong> 火花直接噴，西門雨夜地上全是彩虹倒影，<strong>serving pure rainbow realness！</strong><span class="pause">停 1s 等笑</span></p>
+    <p>懶得自己搭？內建 <strong>3 套熱門範本</strong>，<strong>我的車庫可以存 12 台</strong>。一鍵輸出高畫質直式海報發限動、複製網址丟姐妹，真車還沒買，IG 上你已經先當 <strong>Mother</strong> 了！</p>
+    <p>改帥、找回底氣之後，重頭戲來了：<strong>半夜怎麼平安騎？出櫃又怎麼開口不吵架？</strong>直接進大台北友善地圖與對話室！</p>
+  </section>
+</div>
+
+<!-- ==================== PAGE 2 (02:55 – 06:00) ==================== -->
+<div class="sheet p2-sheet page-break">
+  <div class="p2-head">
+    <b>《驕傲上路》6 分鐘簡報逐字稿（續）</b>
+    <span>酷兒舞廳爆笑版 · 第 2 / 2 頁</span>
+  </div>
+
+  <section class="act">
+    <div class="act-head">
+      <div class="act-title"><span class="num">05</span>15 據點同志友善地圖與安全路線</div>
+      <div class="act-time">02:40–03:35（55s）</div>
+    </div>
+    <div class="cue"><b>操作：</b>簡報切 <b>SafePride 地圖</b>（或開合體實機點 <b>「深談 7」</b> 篩選＋<b>「騎乘預演」</b>＋切換 <b>夜間地圖</b>）</div>
+    <p>歡迎來到 <strong>SafePride 驕傲同行</strong>！從華岡一路延伸到大台北，標好 <strong>15 個真實據點</strong>：</p>
+    <ul>
+      <li><strong>12 個亮燈友善據點</strong>（含 <strong>7 個「適合出櫃深談」</strong>）：大孝館 205 諮商中心、大恩館大廳、光華路 26 巷、7-11 文大、麥當勞、山仔后派出所、<strong>古亭同志諮詢熱線與靜謐咖啡帶</strong>、<strong>晶晶書庫</strong>、<strong>西門紅樓南廣場</strong>、六號彩虹地景與<strong>士林捷運樞紐</strong>。</li>
+      <li><strong>3 個暗巷提醒</strong>：華岡側巷起霧暗處、光華下坡死角、格致路末班候車提醒（待核實）。</li>
+    </ul>
+    <p>預設走清爽<strong>暖紙日間地圖</strong>，右上角一鍵切<strong>單色夜間地圖</strong>。你在 3D 車庫改好的愛車與車牌，會直接變成地圖上的小機車，沿綠色安全路線滑行避開暗處！匿名回報警告點<strong>自動偏移 30–50m</strong>、<strong>滿 3 人確認</strong>才轉正式提醒、<strong>30 天到期</strong>、<strong>60 秒冷卻</strong>，<strong>no drama！</strong></p>
+  </section>
+
+  <section class="act">
+    <div class="act-head">
+      <div class="act-title"><span class="num">06</span>出櫃模擬對話 × 5D 守護與偽裝</div>
+      <div class="act-time">03:35–04:55（80s）</div>
+    </div>
+    <div class="cue"><b>操作：</b>開合體實機展示 <b>「出櫃對話」分頁</b>（媽媽/盲測/出櫃信/父母專線/一鍵「騎愛車到現場」）→ 切回簡報展示 <b>假來電＋氣象局偽裝</b></div>
+    <p>最硬核的新功能來了——<strong>「出櫃前與家人模擬對話工作室」</strong>！先幫你彩排最怕的飯桌現場，內建 <strong>5 位台灣家庭真實對象</strong>：關心但傳統的<strong>媽媽</strong>、沉默重面子的<strong>爸爸</strong>、過年催婚的<strong>阿嬤</strong>、先找盟友的<strong>姊姊</strong>，還有安全後盾<strong>摯友</strong>！</p>
+    <p>每句話都有<strong>雙軌即時儀表</strong>：一邊看<strong>對方安心度（°C）</strong>，一邊看你有沒有<strong>守住自我界線（%）</strong>；怕偷看答案就開<strong>「盲測模式」</strong>隱藏標籤！還能自己打字給 <strong>5 維度 NVC 教練</strong>打分數，氣氛快炸了直接按<strong>「先暫停」</strong>示範緩衝句。<span class="pause">停 1s 等笑</span></p>
+    <p>演練完一鍵把這位對象帶進<strong>「出櫃信產生器」</strong>，附上能<strong>切換長輩大字版</strong>的溫柔小百科跟真實<strong>同志父母諮詢專線 (02) 2392-1970</strong>，最後點右欄<strong>「騎愛車到現場」</strong>直接跳回地圖規劃避暗巷路線！</p>
+    <p>加上原本街頭必備的 <strong>4 大情境＋5D 旁觀者介入卡</strong>、獨行被尾隨按<strong>「5 秒假來電（室友小安）」</strong>、旁邊有人偷看連按兩下 <strong>Esc</strong> 秒變<strong>「中央氣象署 18° 多雲有霧」</strong>（超像在查明天要不要穿雨衣，<strong>snatched！</strong>），真實專線 <strong>110、113、1925</strong>、同志諮詢熱線 <strong>(02) 2392-1969</strong> 點了就撥。<span class="pause">停 1–2s 等笑</span></p>
+  </section>
+
+  <section class="act">
+    <div class="act-head">
+      <div class="act-title"><span class="num">07</span>作品優勢與誠實說明</div>
+      <div class="act-time">04:55–05:30（35s）</div>
+    </div>
+    <div class="cue"><b>操作：</b>Beat 0 雙作品同台 → Beat 1 三座重點／限制立牌升起</div>
+    <p>講完好玩的來點 <strong>real talk</strong>，<strong>no shade</strong> 不唬爛。3D 模型瘦身 <strong>85%</strong>，筆電手機都順跑、支援離線 PWA；地圖改用免費 <strong>OpenStreetMap</strong> 暖紙／單色夜間濾鏡，免 API 金鑰零浮水印。</p>
+    <ol>
+      <li>還沒發大樣本問卷讓大量同學實測，後續會補上試用回饋。</li>
+      <li>出櫃信草稿、試水溫紀錄與改車設定目前<strong>僅存本機裝置</strong>，保護隱私不外流，跨裝置同步排第二期 Supabase。</li>
+      <li>改車價只是零件參考示意，不含車價、工資、驗車，別拿網頁去跟車行吵架！<span class="pause">停 1s 等笑</span></li>
+    </ol>
+  </section>
+
+  <section class="act">
+    <div class="act-head">
+      <div class="act-title"><span class="num">08</span>結尾與全班掃碼</div>
+      <div class="act-time">05:30–06:00（30s）</div>
+    </div>
+    <div class="cue"><b>操作：</b>點右下角 <b>任一 QR 卡片放大到全螢幕</b> 供教室後排掃描</div>
+    <p>改車找底氣、模擬練習開口、再騎上安全路線——三合一酷兒互動 App 報告完畢！</p>
+    <p>左邊 QR 先配一台西門最 <strong>fierce</strong> 的彩虹神車；右邊 QR 直接進 <strong>SafePride × Vespa 三合一合體版</strong>，先跟模擬媽媽聊三回合，再騎你的車逛 15 據點安全地圖。</p>
+    <p>我們是大傳 3B 第 11 組：李丞凱、孔祥暐、徐子薇、潘培哲。謝謝老師跟各位姐妹兄弟，掃碼開玩，<strong>Slay！</strong></p>
+  </section>
+
+  <section class="summary">
+    <h2>8 幕對錶＋現場操作速查表 <span>（備查：15 據點＝12 友善含 7 深談＋3 提醒・5 對象出櫃對話・Vespa 首載 168.3 KB gzip / iGPU p50 5.94 ms）</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:29%">幕次</th>
+          <th style="width:18%">時間（秒數）</th>
+          <th style="width:31%">現場操作</th>
+          <th style="width:22%">笑點停頓</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>01</b> 為什麼做這套三合一工具</td><td class="mono">00:00–00:40 (40s)</td><td>封面 → Beat 1 雙作品浮出</td><td>「烤壞蒸發」停 1–2s</td></tr>
+        <tr><td><b>02</b> 線上挑車與隨車變色</td><td class="mono">00:40–01:20 (40s)</td><td>白棚 → 夜景 → 拖曳轉 1 圈</td><td>「Yas Queen！」停 1–2s</td></tr>
+        <tr><td><b>03</b> 零件拆開試裝與聽聲音</td><td class="mono">01:20–02:00 (40s)</td><td>Beat 1 爆炸 → Beat 2 碳纖管</td><td>「出去罰站」停 1s</td></tr>
+        <tr><td><b>04</b> 街景試車、存車庫與分享</td><td class="mono">02:00–02:40 (40s)</td><td>Beat 0 點 <b>催油門試聽</b> → 海報</td><td>「rainbow realness」停 1s</td></tr>
+        <tr><td><b>05</b> 15 據點友善地圖與路線</td><td class="mono">02:40–03:35 (55s)</td><td><b>深談 7</b>・<b>夜間地圖</b>・騎乘預演</td><td>「no drama！」</td></tr>
+        <tr><td><b>06</b> 出櫃模擬對話 × 5D 偽裝</td><td class="mono">03:35–04:55 (80s)</td><td><b>盲測/NVC/出櫃信</b> → 假來電/Esc</td><td>「穿雨衣／snatched」停 1–2s</td></tr>
+        <tr><td><b>07</b> 作品優勢與誠實說明</td><td class="mono">04:55–05:30 (35s)</td><td>Beat 1 三座重點／限制立牌升起</td><td>「別跟車行吵架」停 1s</td></tr>
+        <tr><td><b>08</b> 結尾與全班掃碼</td><td class="mono">05:30–06:00 (30s)</td><td>點右下 <b>QR 卡片放大全螢幕</b></td><td>「Slay！」鞠躬收尾</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="footer-note">
+    <span><b>發音小抄：</b>Chile「巧」・Periodt「皮瑞特」・Purr「帕～」・Gagged「蓋格」・Werk「沃克」・Snatched「史內曲」・Slay「史蕾」</span>
+    <span><b>合體 App：</b>leejast5899-wq.github.io/coming-out-app/</span>
+  </footer>
+</div>
+
+<script>
+  function toggleFont(btn) {
+    const big = document.body.classList.toggle('large');
+    btn.textContent = big ? '切回列印標準字' : '切換大字模式';
+  }
+</script>
+</body>
+</html>

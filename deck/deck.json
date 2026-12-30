@@ -1,0 +1,78 @@
+{
+  "name": "e915-pride-rubric",
+  "title": "驕傲同行｜E915 完整規範 3D 互動簡報",
+  "lang": "zh-Hant",
+  "og": {
+    "url": "https://leejast5899-wq.github.io/e915-pride-rubric-deck/",
+    "image": "og.jpg",
+    "description": "115-1 文化大傳 E915（李珉愷老師）第 11 組完整規範 3D 簡報：Notion 9 大框架 × Vespa 3D × 15 據點友善地圖 × 出櫃模擬對話 × APP 實戰開發全紀錄。",
+    "site": "驕傲同行｜E915 完整規範 3D 簡報"
+  },
+  "card": {
+    "kicker": "115-1 傳播研究專題 E915（指導：李珉愷老師）　·　大傳 3B 第 11 組",
+    "title": "驕傲同行",
+    "sub": "Vespa 3D × 15 據點友善地圖 × 出櫃模擬對話（老師 Notion 完整規範版）",
+    "credit": "李丞凱 B3233362 · 孔祥暐 B3232056 · 徐子薇 B3233508 · 潘培哲 B3233249"
+  },
+  "slide": {
+    "lesson": "第 {n} 幕重點",
+    "footer": "《驕傲同行》E915 完整規範 3D 簡報（指導：李珉愷老師）　·　大傳 3B 第 11 組",
+    "refs": "試玩與資料"
+  },
+  "apps": {
+    "vespa": "https://leejast5899-wq.github.io/e915-pride-rubric-deck/vespa/",
+    "safepride": "https://leejast5899-wq.github.io/coming-out-app/",
+    "setglass": "https://leejast5899-wq.github.io/e915-pride-rubric-deck/setglass/"
+  },
+  "lint": {
+    "minScenes": 3,
+    "maxScenes": 15
+  },
+  "perf": {
+    "gpu": {
+      "jankPct": 2,
+      "worstInterval": 150,
+      "costP50": 8,
+      "sceneCostP50": 10,
+      "sceneJankPct": 5,
+      "playbackLongTaskMs": 200,
+      "transitionCostP50": 12,
+      "transitionJankPct": 5
+    },
+    "igpu": {
+      "jankPct": 8,
+      "worstInterval": 250,
+      "costP50": 14,
+      "sceneCostP50": 16,
+      "sceneJankPct": 15,
+      "playbackLongTaskMs": 250,
+      "transitionCostP50": 18,
+      "transitionJankPct": 10
+    }
+  },
+  "music": {
+    "level": 0.72,
+    "stingerLevel": 0.65,
+    "loops": {
+      "spark": "daily",
+      "frameworks": "daily",
+      "vespashape": "arena",
+      "vespacustom": "arena",
+      "vespastage": "climax",
+      "pridemap": "tension",
+      "prideshield": "tension",
+      "devprocess": "arena",
+      "githubops": "daily",
+      "craft": "daily",
+      "finale": "climax"
+    },
+    "stingers": {},
+    "exclude": []
+  },
+  "audio": {
+    "minFileLUFS": -40,
+    "maxFilePeak": -0.5,
+    "maxSceneOverLU": 2,
+    "ambUnder": [12, 22]
+  }
+}
