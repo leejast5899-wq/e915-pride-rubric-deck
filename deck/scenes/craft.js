@@ -154,27 +154,27 @@ export const craft = {
     const bridgeGlow = sprite('#e2c8a4', 2.6, 0.22); bridgeGlow.mesh.position.set(0, 1.25, -0.35);
     scene.add(bridgeGlow.mesh);
 
-    // 3 Holographic Honest-Limitation Pillars rising behind the dual turntable at dawn
+    // 3 Retina-crisp Honest-Limitation Pillars (0d67d47 Slide 11)
     const statDefs = [
-      ['01 樣本邊界', '尚缺大樣本前後測', '後續邀文大同學實測', '#3df28e', -2.60, -2.15, 0.26],
-      ['02 隱私儲存', '敏感草稿暫存本機', '跨裝置同步排入二期', '#ffb868', 0.02, -3.25, 0.0],
-      ['03 價格邊界', '零件參考示意價', '不含車價・工資・驗車', '#5cd8ee', 2.60, -2.15, -0.26],
+      ['01 樣本實測', '尚缺大樣本前後測', '列為二期規劃', '#3df28e', -2.60, -2.15, 0.26],
+      ['02 隱私儲存', '敏感對話僅存本機', '不外傳雲端', '#ffb868', 0.02, -3.25, 0.0],
+      ['03 改裝示意', '金額僅供參考', '不含車價與驗車費', '#5cd8ee', 2.60, -2.15, -0.26],
     ];
     const pillars = statDefs.map(([k, big, sub, acc, x, z, ry]) => {
-      const tex = canvasTex(720, 320, (g, w, h) => {
+      const tex = canvasTex(960, 360, (g, w, h) => {
         g.save(); g.scale(2, 2); w /= 2; h /= 2;
         g.clearRect(0, 0, w, h);
-        g.fillStyle = 'rgba(12, 18, 34, 0.88)';
-        rrect(g, 6, 6, w - 12, h - 12, 24); g.fill();
+        g.fillStyle = '#0d1424';
+        rrect(g, 8, 8, w - 16, h - 16, 26); g.fill();
         g.strokeStyle = acc; g.lineWidth = 4; g.stroke();
         g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillStyle = acc; g.font = font(700, 22, 'mono'); g.fillText(k, w / 2, 42);
-        g.fillStyle = '#ffffff'; g.font = font(800, 34, 'sans'); g.fillText(big, w / 2, 86);
-        g.fillStyle = '#c8d8ec'; g.font = font(500, 22, 'sans'); g.fillText(sub, w / 2, 128);
+        g.fillStyle = acc; g.font = font(800, 24, 'mono'); g.fillText(k, w / 2, 46);
+        g.fillStyle = '#ffffff'; g.font = font(900, 39, 'sans'); g.fillText(big, w / 2, 98);
+        g.fillStyle = '#d4e2f2'; g.font = font(600, 24, 'sans'); g.fillText(sub, w / 2, 142);
         g.restore();
       }, { srgb: true });
       const card = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.68, 0.72),
+        new THREE.PlaneGeometry(1.88, 0.71),
         new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide })
       );
       card.position.set(x, 3.42, z);
@@ -184,27 +184,27 @@ export const craft = {
       return card;
     });
 
-    // Team Roles & Real Taiwan Helpline Board (revealed cleanly above on Beat 2 crane-up)
-    const teamTex = canvasTex(1420, 310, (g, w, h) => {
+    // Team Roles & Real Taiwan Helpline Board (0d67d47 Slide 11 ultra-crisp 1680x360)
+    const teamTex = canvasTex(1680, 360, (g, w, h) => {
       g.save(); g.scale(2, 2); const lw = w / 2, lh = h / 2;
       g.clearRect(0, 0, lw, lh);
-      g.fillStyle = 'rgba(10, 16, 30, 0.94)';
-      rrect(g, 6, 5, lw - 12, lh - 10, 16); g.fill();
-      g.strokeStyle = 'rgba(255, 208, 122, 0.78)'; g.lineWidth = 2.4; g.stroke();
+      g.fillStyle = '#0d1424';
+      rrect(g, 8, 8, lw - 16, lh - 16, 22); g.fill();
+      g.strokeStyle = '#ffd07a'; g.lineWidth = 3; g.stroke();
       g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillStyle = '#ffd07a'; g.font = font(800, 14, 'mono');
-      g.fillText('GROUP 11 · 第 11 組分工與真實求助資源', lw / 2, 24);
-      g.fillStyle = '#ffffff'; g.font = font(700, 14, 'sans');
-      g.fillText('李丞凱 B3233362 整合/主講　·　徐子薇 B3233508 Vespa 3D 設計', lw / 2, 57);
-      g.fillText('孔祥暐 B3232056 議題/資料　·　潘培哲 B3233249 測試/動線', lw / 2, 82);
-      g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(40, 105); g.lineTo(lw - 40, 105); g.stroke();
-      g.fillStyle = '#7ce2ff'; g.font = font(700, 12, 'sans');
-      g.fillText('一鍵撥號專線：110 報案 · 113 保護 · 1925 安心 · 熱線 02-2392-1969 · 父母專線 02-2392-1970', lw / 2, 129);
+      g.fillStyle = '#ffd07a'; g.font = font(800, 17, 'mono');
+      g.fillText('GROUP 11 · 第 11 組組員分工', lw / 2, 30);
+      g.fillStyle = '#ffffff'; g.font = font(800, 19, 'sans');
+      g.fillText('李丞凱 B3233362  整合／對話／主講　·　徐子薇 B3233508  Vespa 3D 視覺設計', lw / 2, 70);
+      g.fillText('孔祥暐 B3232056  議題／資料／協作　·　潘培哲 B3233249  測試／動線／支援', lw / 2, 102);
+      g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(48, 126); g.lineTo(lw - 48, 126); g.stroke();
+      g.fillStyle = '#7ce2ff'; g.font = font(700, 16, 'sans');
+      g.fillText('內建撥號：110・113・1925・熱線 (02) 2392-1969・父母專線 (02) 2392-1970', lw / 2, 152);
       g.restore();
     }, { srgb: true });
     const teamBoard = new THREE.Mesh(
-      new THREE.PlaneGeometry(4.65, 1.02),
+      new THREE.PlaneGeometry(4.90, 1.05),
       new THREE.MeshBasicMaterial({ map: teamTex, transparent: true, side: THREE.DoubleSide })
     );
     teamBoard.position.set(0.02, 3.88, -3.20);
@@ -257,7 +257,7 @@ export const craft = {
         const k = s.k(1, 0.4, 3.0, E.io3);
         const tk = s.k(2, 0.15, 1.15, E.out3);
         teamBoard.material.opacity = tk;
-        teamBoard.position.y = 3.72 + tk * 0.22;
+        teamBoard.position.y = 3.96 + tk * 0.20;
         teamBoard.scale.setScalar(0.88 + 0.12 * tk);
         vespa.group.position.x = -0.92 + k * 0.1;
         vespa.flutterFlag(s.t, 0.9);

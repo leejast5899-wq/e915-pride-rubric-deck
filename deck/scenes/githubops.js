@@ -1,4 +1,4 @@
-// Act 9: githubops — GitHub 公開倉庫架構 × 雙核心實機截圖 × 維運防踩雷清單
+// Act 9: githubops — 0d67d47 GitHub × 雙旗艦實機（1920px 原色直出 × 零 Bloom × 極速渲染）
 import * as THREE from 'three';
 import { stage, E } from '@engine/scene.js';
 import { byId } from '../script.js';
@@ -10,106 +10,102 @@ import { playCueFoley } from './lib/live-demo.js';
 
 const S = byId('githubops');
 
-function makeScreenHeader(badge, title, accent) {
-  return canvasTex(720, 118, (g, w, h) => {
+function makeScreenHeader(badge, title, sub, accent) {
+  return canvasTex(960, 176, (g, w, h) => {
     g.save();
     g.scale(2, 2);
     const lw = w / 2, lh = h / 2;
     g.clearRect(0, 0, lw, lh);
-    g.fillStyle = 'rgba(10, 15, 28, 0.94)';
-    rrect(g, 4, 4, lw - 8, lh - 8, 12);
+    g.fillStyle = '#0d1322';
+    rrect(g, 5, 5, lw - 10, lh - 10, 16);
     g.fill();
     g.strokeStyle = accent;
-    g.lineWidth = 2.4;
+    g.lineWidth = 2.8;
     g.stroke();
     g.textBaseline = 'middle';
     g.textAlign = 'left';
     g.fillStyle = accent;
-    g.font = font(800, 12.5, 'mono');
-    g.fillText(badge, 16, 20);
+    g.font = font(900, 14.5, 'mono');
+    g.fillText(badge, 20, 22);
     g.fillStyle = '#ffffff';
-    g.font = font(800, 18.5, 'sans');
-    g.fillText(title, 16, 41);
+    g.font = font(900, 24, 'sans');
+    g.fillText(title, 20, 48);
+    if (sub) {
+      g.fillStyle = '#c8d8ee';
+      g.font = font(600, 14.5, 'sans');
+      g.fillText(sub, 20, 71);
+    }
     g.restore();
   }, { srgb: true });
 }
 
-function makeFramedShot(tex, aspect, targetH, badge, title, accent) {
+function makeFramedShot(tex, aspect, targetH, badge, title, sub, accent) {
   const g = new THREE.Group();
   const h = targetH;
   const w = targetH * aspect;
 
   const bezel = new THREE.Mesh(
-    new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.08),
-    new THREE.MeshStandardMaterial({ color: '#171f32', metalness: 0.78, roughness: 0.24 })
+    new THREE.BoxGeometry(w + 0.12, h + 0.12, 0.05),
+    new THREE.MeshBasicMaterial({ color: '#161f30' })
   );
-  bezel.position.z = -0.045;
+  bezel.position.z = -0.032;
   g.add(bezel);
 
-  const glowBar = new THREE.Mesh(
-    new THREE.BoxGeometry(w + 0.08, 0.032, 0.09),
+  const bar = new THREE.Mesh(
+    new THREE.BoxGeometry(w + 0.08, 0.032, 0.06),
     new THREE.MeshBasicMaterial({ color: accent })
   );
-  glowBar.position.set(0, -h / 2 - 0.055, -0.01);
-  g.add(glowBar);
+  bar.position.set(0, -h / 2 - 0.05, -0.01);
+  g.add(bar);
 
-  const screenMat = new THREE.MeshStandardMaterial({
-    map: tex,
-    emissiveMap: tex,
-    emissive: new THREE.Color('#ffffff'),
-    emissiveIntensity: 0.56,
-    roughness: 0.26,
-    metalness: 0.04,
-  });
+  tex.anisotropy = 16;
+  const screenMat = new THREE.MeshBasicMaterial({ map: tex, fog: false });
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(w, h), screenMat);
-  screen.position.z = 0.002;
-  screen.userData.noShadow = true;
+  screen.position.z = 0.004;
   g.add(screen);
 
-  const lh = Math.max(w * 0.92, 1.8) * (118 / 720);
-  const lw = Math.max(w * 0.92, 1.8);
+  const lw = Math.max(w * 0.94, 2.0);
+  const lh = lw * (176 / 960);
   const head = new THREE.Mesh(
     new THREE.PlaneGeometry(lw, lh),
-    new THREE.MeshBasicMaterial({ map: makeScreenHeader(badge, title, accent), transparent: true })
+    new THREE.MeshBasicMaterial({ map: makeScreenHeader(badge, title, sub, accent), transparent: true, fog: false })
   );
-  head.position.set(0, h / 2 + lh / 2 + 0.11, 0.01);
-  head.userData.noShadow = true;
+  head.position.set(0, h / 2 + lh / 2 + 0.10, 0.01);
   g.add(head);
 
   const stand = new THREE.Mesh(
-    new THREE.BoxGeometry(0.11, 1.0, 0.11),
-    new THREE.MeshStandardMaterial({ color: '#1c2436', metalness: 0.72, roughness: 0.28 })
+    new THREE.BoxGeometry(0.09, 1.0, 0.09),
+    new THREE.MeshBasicMaterial({ color: '#1c2436' })
   );
-  stand.position.set(0, -h / 2 - 0.56, -0.04);
+  stand.position.set(0, -h / 2 - 0.56, -0.03);
   g.add(stand);
 
   return { group: g, screenMat };
 }
 
-function makeOpsCardTex(num, title, line1, line2, accent) {
-  return canvasTex(720, 220, (g, w, h) => {
+function makeOpsCardTex(check, title, desc, accent) {
+  return canvasTex(960, 260, (g, w, h) => {
     g.save();
     g.scale(2, 2);
     const lw = w / 2, lh = h / 2;
     g.clearRect(0, 0, lw, lh);
-    g.fillStyle = 'rgba(10, 16, 30, 0.94)';
-    rrect(g, 5, 5, lw - 10, lh - 10, 14);
+    g.fillStyle = '#0d1424';
+    rrect(g, 6, 6, lw - 12, lh - 12, 20);
     g.fill();
     g.strokeStyle = accent;
-    g.lineWidth = 2.6;
+    g.lineWidth = 3.2;
     g.stroke();
-    g.textBaseline = 'top';
+    g.textBaseline = 'middle';
     g.textAlign = 'left';
     g.fillStyle = accent;
-    g.font = font(900, 15, 'mono');
-    g.fillText(num, 20, 18);
+    g.font = font(900, 30, 'mono');
+    g.fillText(check, 24, 42);
     g.fillStyle = '#ffffff';
-    g.font = font(800, 21, 'sans');
-    g.fillText(title, 58, 15);
-    g.fillStyle = '#d4e0f0';
-    g.font = font(500, 14.5, 'sans');
-    g.fillText(line1, 20, 50);
-    g.fillText(line2, 20, 74);
+    g.font = font(900, 27, 'sans');
+    g.fillText(title, 62, 42);
+    g.fillStyle = '#dce6f5';
+    g.font = font(600, 21, 'sans');
+    g.fillText(desc, 24, 88);
     g.restore();
   }, { srgb: true });
 }
@@ -117,147 +113,136 @@ function makeOpsCardTex(num, title, line1, line2, accent) {
 export const githubops = {
   id: S.id, title: S.title, enterWith: S.enterWith, bed: S.bed, beats: S.beats, notes: S.notes,
   create(ctx) {
+    // 1:1 true-color sharp UI screenshots + zero bloom passes
     const st = stage(ctx, {
-      sky: null, fov: 37, near: 0.05, far: 220,
-      look: { tone: 'agx', exposure: 1.06, bloom: 0.28, threshold: 1.18, knee: 0.26, radius: 0.65, contrast: 1.06, saturation: 1.04, vignette: 0.22, grain: 0.004, ca: 0, halation: 0.14, lift: [0.006, 0.009, 0.018], gain: [1.03, 1.01, 0.99], warm: 0.05 },
+      sky: null, fov: 38, near: 0.05, far: 180,
+      look: { tone: 'none', exposure: 1.0, bloom: 0, contrast: 1.0, saturation: 1.0, vignette: 0.10, grain: 0, ca: 0, halation: 0, sharp: 0.88, lift: [0, 0, 0], gain: [1, 1, 1], warm: 0 },
     });
     const { scene, cam } = st;
     scene.add(cam);
 
     cinemaWorld(ctx, scene, {
-      envPreset: 'dawn', envI: 1.52,
-      fog: '#101728', density: 0.013,
-      keyColor: '#a8e0ff', keyIntensity: 3.1, keyPos: [2.0, 6.2, 6.5],
-      rimColor: '#ffd4a0', rimIntensity: 2.5, rimPos: [-5.5, 4.2, -3.5],
-      violetColor: '#b07cff', violetIntensity: 1.8, violetPos: [6.0, 3.8, -4.0],
-      hemiIntensity: 0.64,
-      backdropOpts: { top: '#0b1224', mid: '#172038', bottom: '#1e1d2e', glowL: '#1d445c', glowR: '#4d3228' },
+      envPreset: 'dawn', envI: 1.15,
+      fog: '#0f1624', density: 0.006,
+      keyColor: '#a8e0ff', keyIntensity: 1.8, keyPos: [2.0, 6.2, 6.5],
+      rimColor: '#ffd4a0', rimIntensity: 1.4, rimPos: [-5.5, 4.2, -3.5],
+      violetColor: '#b07cff', violetIntensity: 0.9, violetPos: [6.0, 3.8, -4.0],
+      hemiIntensity: 0.65,
+      backdropOpts: { top: '#0b1222', mid: '#141c32', bottom: '#1b1a2a', glowL: '#18384c', glowR: '#3a2620' },
     });
 
-    const floor = dampSlateFloor({ size: 74, color: '#111624', wetness: 0.50 });
+    const floor = dampSlateFloor({ size: 68, color: '#111826', wetness: 0.30 });
     scene.add(floor.mesh);
-
-    // Subtle floor glow ring around center live dual screens
-    const centerRing = new THREE.Mesh(
-      new THREE.RingGeometry(3.2, 3.25, 72),
-      new THREE.MeshBasicMaterial({ color: '#5cd8ee', transparent: true, opacity: 0.28, side: THREE.DoubleSide })
-    );
-    centerRing.rotation.x = -Math.PI / 2;
-    centerRing.position.set(2.25, 0.012, 0.0);
-    centerRing.userData.noShadow = true;
-    scene.add(centerRing);
 
     // --- LEFT WING (Beat 0): GitHub Repo + Commit History ---
     const fRepo = makeFramedShot(
-      ctx.tex('proc_gh_repo', { srgb: true }), 1.4888, 1.76,
-      'GITHUB REPO · PUBLIC', 'leejast5899-wq/coming-out-app', '#42e695'
+      ctx.tex('proc_gh_repo', { srgb: true }), 1.4884, 1.78,
+      'GITHUB PUBLIC REPO', 'leejast5899-wq/coming-out-app', 'js/ · vespa/ · sw.js · 404.html · manifest', '#42e695'
     );
-    fRepo.group.position.set(-6.75, 1.86, -0.22);
-    fRepo.group.rotation.y = 0.14;
+    fRepo.group.position.set(-6.75, 1.84, -0.20);
+    fRepo.group.rotation.y = 0.08;
 
     const fCommits = makeFramedShot(
-      ctx.tex('proc_gh_commits', { srgb: true }), 1.8809, 1.56,
-      'ITERATION HISTORY', '7 筆真實迭代 Commit 時間軸', '#5cd8ee'
+      ctx.tex('proc_gh_commits', { srgb: true }), 1.8824, 1.56,
+      'ITERATION HISTORY', '7 筆真實迭代 Commit', '公開免登入 · 完整版本回溯紀錄', '#5cd8ee'
     );
-    fCommits.group.position.set(-3.58, 1.80, -0.10);
-    fCommits.group.rotation.y = 0.06;
+    fCommits.group.position.set(-3.55, 1.78, -0.08);
+    fCommits.group.rotation.y = 0.04;
 
-    // --- CENTER WING (Beat 1 HERO): Flagship Live App Dual Screens ---
+    // --- CENTER WING (Beat 1 HERO): Flagship Live App Dual Screens (0d67d47 Slides 6–7) ---
     const fComing = makeFramedShot(
-      ctx.tex('app_comingout', { srgb: true }), 1.6000, 1.92,
-      'LIVE APP 01 · 出櫃工作室', '出櫃前與家人模擬對話', '#ff8da6'
+      ctx.tex('app_comingout', { srgb: true }), 1.6000, 1.94,
+      'LIVE APP 01 · 出櫃模擬對話', '出櫃前與家人練習室', '5 位家人 · 雙軌儀表 · NVC＋長輩大字包', '#ff8da6'
     );
-    fComing.group.position.set(0.45, 1.90, 0.0);
-    fComing.group.rotation.y = 0.07;
+    fComing.group.position.set(0.45, 1.88, 0.0);
+    fComing.group.rotation.y = 0.05;
 
     const fMap = makeFramedShot(
-      ctx.tex('app_map', { srgb: true }), 1.6000, 1.92,
-      'LIVE APP 02 · 15 據點地圖', '同志友善安全路線與 5D 守護', '#ffd07a'
+      ctx.tex('app_map', { srgb: true }), 1.6000, 1.94,
+      'LIVE APP 02 · 15 據點地圖', '同志友善安全路線地圖', '12 友善(7 深談) · 30–50m 偏移 · 5D＋偽裝', '#ffd07a'
     );
-    fMap.group.position.set(4.10, 1.90, 0.0);
-    fMap.group.rotation.y = -0.07;
+    fMap.group.position.set(4.15, 1.88, 0.0);
+    fMap.group.rotation.y = -0.05;
 
-    // Bidirectional glowing link pill between Live App 01 & 02
-    const bridgeTex = canvasTex(560, 116, (g, w, h) => {
+    const bridgeTex = canvasTex(720, 124, (g, w, h) => {
       g.clearRect(0, 0, w, h);
-      g.fillStyle = 'rgba(18, 26, 46, 0.96)';
-      rrect(g, 8, 8, w - 16, h - 16, 48);
+      g.fillStyle = '#121a2e';
+      rrect(g, 8, 8, w - 16, h - 16, 52);
       g.fill();
       g.strokeStyle = '#ffd07a';
-      g.lineWidth = 4;
+      g.lineWidth = 4.5;
       g.stroke();
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillStyle = '#ffe2a4';
-      g.font = font(800, 28, 'sans');
-      g.fillText('騎愛車到現場  ⇄  演練出櫃對話', w / 2, h / 2 + 1);
+      g.fillStyle = '#ffe5a8';
+      g.font = font(900, 32, 'sans');
+      g.fillText('騎愛車赴約  ⇄  演練出櫃對話', w / 2, h / 2 + 1);
     }, { srgb: true });
     const bridgePill = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.1, 0.44),
-      new THREE.MeshBasicMaterial({ map: bridgeTex, transparent: true })
+      new THREE.PlaneGeometry(2.35, 0.41),
+      new THREE.MeshBasicMaterial({ map: bridgeTex, transparent: true, fog: false })
     );
-    bridgePill.position.set(2.275, 3.68, 0.36);
-    bridgePill.userData.noShadow = true;
+    bridgePill.position.set(2.30, 3.80, 0.30);
 
-    // Glowing arc connecting both screens overhead
     const curve = new THREE.QuadraticBezierCurve3(
-      new THREE.Vector3(1.15, 2.95, 0.1),
-      new THREE.Vector3(2.275, 3.85, 0.32),
-      new THREE.Vector3(3.40, 2.95, 0.1)
+      new THREE.Vector3(1.15, 3.50, -0.05),
+      new THREE.Vector3(2.30, 4.18, 0.02),
+      new THREE.Vector3(3.45, 3.50, -0.05)
     );
     const arc = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 32, 0.022, 8, false),
+      new THREE.TubeGeometry(curve, 24, 0.020, 6, false),
       new THREE.MeshBasicMaterial({ color: '#ffd07a', transparent: true, opacity: 0.78 })
     );
 
     scene.add(fRepo.group, fCommits.group, fComing.group, fMap.group, bridgePill, arc);
 
-    // --- RIGHT WING (Beat 2): 3 Stacked Ops & Compliance Cards ---
+    // --- RIGHT WING (Beat 2): 0d67d47 Slide 10 Minimal Check Cards ---
     const opsDefs = [
-      ['01', '版本控管與資安', '.gitignore 排除暫存與本機設定，', '公開倉庫零外洩 API 金鑰與私密憑證。', '#42e695', 2.66],
-      ['02', '實戰排錯：404 重導', '修正手機分享全形括號緊貼網址問題，', '補上 404.html 自動導回主應用。', '#5cd8ee', 1.84],
-      ['03', '教室穩跑與合規', '免費 HTTPS ＋ safepride-vespa-v5 PWA，', 'PPT 零嵌入影片、免帳號登入即開。', '#ffd07a', 1.02],
+      ['✓', '.gitignore 隔離設定', '公開倉庫零外洩 API 金鑰', '#42e695', 2.66],
+      ['✓', '404.html 自動重導', '根治手機誤貼全形括號 404', '#5cd8ee', 1.80],
+      ['✓', 'GitHub Pages HTTPS', '免費 HTTPS ＋ PWA 離線快取', '#ffd07a', 0.94],
     ];
-    const opsCards = opsDefs.map(([num, title, l1, l2, col, y]) => {
+    const opsCards = opsDefs.map(([chk, title, desc, col, y]) => {
       const m = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.38, 0.73),
-        new THREE.MeshBasicMaterial({ map: makeOpsCardTex(num, title, l1, l2, col), transparent: true })
+        new THREE.PlaneGeometry(2.58, 0.70),
+        new THREE.MeshBasicMaterial({ map: makeOpsCardTex(chk, title, desc, col), transparent: true, fog: false })
       );
-      m.position.set(7.45, y, 0.18);
-      m.rotation.y = -0.22;
-      m.userData.noShadow = true;
+      m.position.set(7.65, y, 0.16);
+      m.rotation.y = -0.18;
       scene.add(m);
       return { m, baseY: y };
     });
 
-    const mist = createVolumetricMist(scene, { layers: 3, width: 26, height: 5.0, zStart: -4.2, zStep: -2.0, yCenter: 2.0, color1: '#70b8ff', color2: '#ffd088', opacity: 0.12 });
+    scene.traverse((o) => { if (o.isMesh) { o.castShadow = false; } });
+
+    const mist = createVolumetricMist(scene, { layers: 2, width: 24, height: 4.5, zStart: -4.2, zStep: -2.4, yCenter: 2.0, color1: '#5a9ee0', color2: '#d8b480', opacity: 0.08 });
 
     const cut = rig(cam, [
-      { p: [-5.15, 1.86, 5.55], t: [-5.15, 1.78, -0.15], fov: 36 },
-      { p: [2.275, 2.04, 6.45], t: [2.275, 1.98, 0.0], fov: 40, ease: 2.6 },
-      { p: [5.25, 1.98, 6.85], t: [5.25, 1.84, 0.05], fov: 39, ease: 2.8 },
+      { p: [-5.15, 1.88, 5.65], t: [-5.15, 1.80, -0.15], fov: 36 },
+      { p: [2.30, 2.08, 6.75], t: [2.30, 2.04, 0.0], fov: 40, ease: 2.5 },
+      { p: [5.45, 2.00, 6.85], t: [5.45, 1.86, 0.05], fov: 39, ease: 2.6 },
     ], {
-      ease: 2.6,
+      ease: 2.5,
       drift: (s, P) => {
-        P.x += Math.sin(s.t * 0.22) * 0.06;
-        P.y += Math.cos(s.t * 0.18) * 0.025;
+        P.x += Math.sin(s.t * 0.20) * 0.05;
+        P.y += Math.cos(s.t * 0.16) * 0.02;
       },
     });
 
-    const sh = shell(ctx, st, 'githubops', { scrimStrength: 0.42 });
+    const sh = shell(ctx, st, 'githubops', { scrimStrength: 0.34 });
 
     return {
       update(s) {
         cut(s);
-        const arcOn = s.beat >= 1 ? 0.35 + 0.65 * s.k(1, 0.2, 1.3, E.out3) : 0.25;
-        arc.material.opacity = arcOn * (0.8 + 0.2 * Math.sin(s.t * 2.5));
+        const arcOn = s.beat >= 1 ? 0.4 + 0.6 * s.k(1, 0.2, 1.1, E.out3) : 0.25;
+        arc.material.opacity = arcOn;
         bridgePill.material.opacity = arcOn;
         opsCards.forEach((c, i) => {
-          const ok = s.beat < 2 ? 0.45 : s.k(2, 0.15 + i * 0.30, 1.0 + i * 0.30, E.out3);
-          c.m.material.opacity = s.beat < 2 ? 0.45 : 0.35 + 0.65 * ok;
-          c.m.position.y = c.baseY + Math.sin(s.t * 1.2 + i) * 0.015;
+          const ok = s.beat < 2 ? 0.50 : s.k(2, 0.12 + i * 0.25, 0.85 + i * 0.25, E.out3);
+          c.m.material.opacity = s.beat < 2 ? 0.50 : (0.4 + 0.6 * ok);
+          c.m.position.y = c.baseY + Math.sin(s.t * 1.1 + i) * 0.012;
         });
-        s.once('gh_lock', s.at(1) >= 0.75, () => playCueFoley('check', 0.44));
+        s.once('gh_lock', s.at(1) >= 0.70, () => playCueFoley('check', 0.42));
         mist.update(s.t);
         sh.update(s);
       },

@@ -64,7 +64,7 @@ export async function boot({ scenes, transitions, audio, preload = null }) {
     try { await preload(); } catch (e) { console.warn('preload', e && e.message); }
   }
   const lowStart = touch || deck.gfx.isLowEnd;
-  performance.mark('deck:warm0'); if (!qs.has('quick') && !qs.has('headless')) await deck.warmAll((p) => { bar.style.transform = `scaleX(${p.toFixed(3)})`; bar.parentNode.style.setProperty('--p', p.toFixed(3)); pct.textContent = Math.round(p * 100); }, { upTo: qs.has('full') ? 99 : (lowStart ? 1 : 2) });   // fast start on phones & ordinary/iGPU PCs: warm only scene 1 (lazy-load rest on demand)
+  performance.mark('deck:warm0'); if (!qs.has('quick') && !qs.has('headless')) await deck.warmAll((p) => { bar.style.transform = `scaleX(${p.toFixed(3)})`; bar.parentNode.style.setProperty('--p', p.toFixed(3)); pct.textContent = Math.round(p * 100); }, { upTo: qs.has('full') ? 99 : 1 });   // fast start: warm only scene 1 (lazy-load rest smoothly in background)
   // ready: wait for a click / key (this also unlocks audio). Autoplay and automation start by themselves.
   if (!qs.has('headless')) {
     lbl.textContent = touch ? tr('Tap to begin', '탭하여 시작') : tr('Click to begin', '클릭하여 시작'); load.classList.add('ready');

@@ -681,7 +681,8 @@ export function createPlanarReflector(ctx, scene, cam, { y = 0, hide = [] } = {}
     },
     update() {
       if (_hasRendered && ctx.deck && ctx.deck.trans) return;
-      if (low && (_frame++ & 1)) return;
+      const stride = low ? 3 : 2;
+      if (_hasRendered && (_frame++ % stride !== 0)) return;
       const r = ctx.gfx.r;
       mirrorCam.fov = cam.fov;
       mirrorCam.aspect = cam.aspect;

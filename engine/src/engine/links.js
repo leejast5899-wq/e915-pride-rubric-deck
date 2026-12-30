@@ -1,11 +1,11 @@
 // Embedded image assets and clickable links that sit over the WebGL stage.
 import * as THREE from 'three';
 
-export function assetTexture(name, { srgb = true, aniso = 8 } = {}) {
+export function assetTexture(name, { srgb = true, aniso = 16 } = {}) {
   const src = (window.__ASSETS || {})[name];
   const tex = new THREE.Texture();
   if (srgb) tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = aniso; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.anisotropy = aniso; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter;
   const ready = new Promise((res) => {
     if (!src) { console.warn('missing asset', name); res(tex); return; }
     const im = new Image();

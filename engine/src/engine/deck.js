@@ -243,12 +243,12 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     if (qs.get('px')) dpr = +qs.get('px');
     // Pixel budget scaled by hardware tier & presenter quality mode
     const maxPixels = coarse
-      ? (1280 * 720)
+      ? (1600 * 900)
       : mode === 'hd'
         ? (gfx.gpuTier === 'high' ? (2880 * 1620) : (2560 * 1440))
         : mode === 'smooth'
           ? (1920 * 1080)
-          : (gfx.gpuTier === 'high' ? (2560 * 1440) : (1920 * 1080));
+          : (gfx.gpuTier === 'high' ? (2560 * 1440) : (2240 * 1260));
     let W = cw * dpr, H = ch * dpr; const k = Math.min(1, Math.sqrt(maxPixels / (W * H))); W = Math.round(W * k); H = Math.round(H * k);
     const key = W + 'x' + H + '@' + Q + ':' + mode; if (key === lastSize) return; lastSize = key;   // nothing changed: don't reallocate targets or re-raster text
     view.resize(W, H); gfx.resize(Math.max(2, Math.round(W * Q)), Math.max(2, Math.round(H * Q)), W, H); ppu = view.scale * Q; view.ppu = ppu; gfx.q = Q; type.refresh();

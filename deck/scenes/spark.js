@@ -153,27 +153,27 @@ export const spark = {
     pulseRing.userData.noShadow = true;
     scene.add(pulseRing);
 
-    // 3 subtle floating empirical data plaques high behind the showcase (Notion 02–05 evidence)
+    // 3 Retina-crisp empirical data plaques aligned with 0d67d47 Slide 2
     const evDefs = [
-      ['28.9%', '對直屬主管出櫃', '熱線×大平台 2023 (N=1,307)', '#5cd8ee', -2.35, 2.52, -2.15, 0.14],
-      ['45.8%', '對同儕／同事出櫃', '校園→職場出櫃斷層', '#ffd07a', 0.0, 2.66, -2.45, 0.0],
-      ['近半數', '曾遭遇性別微歧視', '性平處 2023 (N=13,104)', '#c098ff', 2.35, 2.52, -2.15, -0.14],
+      ['28.9%', '對直屬主管出櫃', '01 不敢展現 · 缺改車預演', '#5cd8ee', -2.35, 2.52, -2.15, 0.14],
+      ['45.8%', '對同儕／同事出櫃', '02 不敢開口 · 缺對話腳本', '#ffd07a', 0.0, 2.66, -2.45, 0.0],
+      ['~50%', '曾遇日常微歧視', '03 不敢獨行 · 缺避險地圖', '#c098ff', 2.35, 2.52, -2.15, -0.14],
     ];
-    const evBadges = evDefs.map(([big, label, src, acc, x, y, z, ry]) => {
-      const tex = canvasTex(520, 176, (g, w, h) => {
+    const evBadges = evDefs.map(([big, label, pain, acc, x, y, z, ry]) => {
+      const tex = canvasTex(840, 260, (g, w, h) => {
         g.save(); g.scale(2, 2); const lw = w / 2, lh = h / 2;
         g.clearRect(0, 0, lw, lh);
-        g.fillStyle = 'rgba(10, 15, 28, 0.84)';
-        rrect(g, 4, 4, lw - 8, lh - 8, 16); g.fill();
-        g.strokeStyle = acc; g.lineWidth = 2.2; g.stroke();
+        g.fillStyle = 'rgba(11, 16, 30, 0.94)';
+        rrect(g, 6, 6, lw - 12, lh - 12, 20); g.fill();
+        g.strokeStyle = acc; g.lineWidth = 3; g.stroke();
         g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillStyle = acc; g.font = font(900, 29, 'mono'); g.fillText(big, lw / 2, 27);
-        g.fillStyle = '#ffffff'; g.font = font(700, 15, 'sans'); g.fillText(label, lw / 2, 53);
-        g.fillStyle = '#a8bdd8'; g.font = font(500, 11.5, 'sans'); g.fillText(src, lw / 2, 71);
+        g.fillStyle = acc; g.font = font(900, 44, 'mono'); g.fillText(big, lw / 2, 42);
+        g.fillStyle = '#ffffff'; g.font = font(800, 21, 'sans'); g.fillText(label, lw / 2, 82);
+        g.fillStyle = '#cad8ea'; g.font = font(600, 15, 'sans'); g.fillText(pain, lw / 2, 108);
         g.restore();
       }, { srgb: true });
       const m = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.56, 0.53),
+        new THREE.PlaneGeometry(1.68, 0.52),
         new THREE.MeshBasicMaterial({ map: tex, transparent: true })
       );
       m.position.set(x, y, z);
